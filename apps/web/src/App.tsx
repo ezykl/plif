@@ -57,6 +57,7 @@ export function App() {
     return "landing";
   });
   const [step, setStep] = useState<WizardStep>("upload");
+  const [mobilePane, setMobilePane] = useState<"canvas" | "edit">("edit");
   const [title, setTitle] = useState(sampleManifest.title);
   const [hasCover, setHasCover] = useState(sampleManifest.hasCover);
   const [theme, setTheme] = useState<BookTheme>(sampleManifest.theme);
@@ -610,17 +611,37 @@ export function App() {
           background: #fdfbf7;
           border-left: 1px solid #e6dfd5;
         }
+        .studio-mobile-switcher {
+          display: none;
+        }
         @media (max-width: 1023px) {
           .studio-layout {
             height: auto !important;
             min-height: 100vh !important;
             overflow: visible !important;
           }
+          .studio-mobile-switcher {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #fdfbf7;
+            border-bottom: 1px solid #e6dfd5;
+            position: sticky;
+            top: 0;
+            z-index: 25;
+          }
           .studio-workspace-grid {
             display: flex !important;
             flex-direction: column !important;
             height: auto !important;
             overflow: visible !important;
+          }
+          .studio-workspace-grid[data-mobile-pane="canvas"] .studio-inspector-section {
+            display: none !important;
+          }
+          .studio-workspace-grid[data-mobile-pane="edit"] .studio-stage-section {
+            display: none !important;
           }
           .studio-stage-section {
             height: auto !important;
@@ -631,8 +652,25 @@ export function App() {
             height: auto !important;
             overflow: visible !important;
             border-left: none !important;
-            border-top: 1px solid #e6dfd5 !important;
-            padding: 16px 16px 60px !important;
+            border-top: none !important;
+            padding: 16px 14px 60px !important;
+          }
+        }
+        @media (max-width: 767px) {
+          .studio-header {
+            position: static !important;
+            padding: 10px 14px !important;
+          }
+          .studio-preset-strip {
+            order: 3;
+            width: 100%;
+            box-sizing: border-box;
+            flex-wrap: nowrap !important;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+          }
+          .studio-preset-strip > button {
+            flex-shrink: 0;
           }
         }
       `}</style>
@@ -740,6 +778,7 @@ export function App() {
           {/* Center: Quick Presets Switcher */}
           <div
             aria-label="Quick style switcher"
+            className="studio-preset-strip"
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -863,8 +902,62 @@ export function App() {
         </div>
       </header>
 
+      {/* Mobile / Tablet Pane Switcher (< 1024px) */}
+      <div
+        role="region"
+        aria-label="Mobile studio view switcher"
+        className="studio-mobile-switcher"
+      >
+        <button
+          type="button"
+          aria-pressed={mobilePane === "canvas"}
+          onClick={() => setMobilePane("canvas")}
+          style={{
+            minHeight: 44,
+            padding: "8px 12px",
+            borderRadius: 8,
+            border: mobilePane === "canvas" ? "1.5px solid #c25e3e" : "1px solid #e6dfd5",
+            background: mobilePane === "canvas" ? "#ffffff" : "#f4eee6",
+            color: mobilePane === "canvas" ? "#24201d" : "#6b635b",
+            fontSize: 13,
+            fontWeight: 700,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+          }}
+        >
+          <BookOpenIcon size={15} />
+          <span>Preview Book</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobilePane === "edit"}
+          onClick={() => setMobilePane("edit")}
+          style={{
+            minHeight: 44,
+            padding: "8px 12px",
+            borderRadius: 8,
+            border: mobilePane === "edit" ? "1.5px solid #c25e3e" : "1px solid #e6dfd5",
+            background: mobilePane === "edit" ? "#ffffff" : "#f4eee6",
+            color: mobilePane === "edit" ? "#24201d" : "#6b635b",
+            fontSize: 13,
+            fontWeight: 700,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+          }}
+        >
+          <UploadDocumentIcon size={15} />
+          <span>Edit &amp; Settings</span>
+        </button>
+      </div>
+
       {/* Side-by-side Split View: Left (Interactive Book Stage) / Right (Scrollable Creator Wizard) */}
-      <main className="studio-workspace-grid">
+      <main className="studio-workspace-grid" data-mobile-pane={mobilePane}>
         {/* Left Column: Interactive Live Stage */}
         <section aria-label="Live book preview stage" className="studio-stage-section">
           {/* Stage Top Bar: Canvas status & Paper Backdrop Swatches */}

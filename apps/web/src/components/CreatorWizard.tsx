@@ -128,6 +128,29 @@ export function CreatorWizard({
         gap: 16,
       }}
     >
+      <style>{`
+        @media (max-width: 539px) {
+          .wizard-tab-btn {
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            padding: 8px 6px !important;
+            gap: 5px !important;
+          }
+          .wizard-tab-title {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+          }
+          .wizard-tab-subtitle {
+            display: none !important;
+          }
+        }
+      `}</style>
+
       {/* Studio Step Switcher Tabs */}
       <div
         role="tablist"
@@ -151,6 +174,7 @@ export function CreatorWizard({
               type="button"
               aria-label={s.label}
               aria-selected={active}
+              className="wizard-tab-btn"
               onClick={() => onStepChange(s.id)}
               style={{
                 display: "flex",
@@ -185,6 +209,7 @@ export function CreatorWizard({
               </span>
               <span style={{ display: "grid", gap: 1, minWidth: 0, overflow: "hidden" }}>
                 <strong
+                  className="wizard-tab-title"
                   style={{
                     fontSize: 12,
                     fontWeight: 700,
@@ -197,6 +222,7 @@ export function CreatorWizard({
                   {s.label}
                 </strong>
                 <span
+                  className="wizard-tab-subtitle"
                   style={{
                     fontSize: 10,
                     color: active ? "#6b635b" : "#8a8278",

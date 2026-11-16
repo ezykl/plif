@@ -584,21 +584,29 @@ export const Flipbook = forwardRef<FlipbookHandle, FlipbookProps>(function Flipb
 
   return (
     <div
-      ref={containerRef}
-      role="region"
-      aria-label={manifest.title}
-      dir={manifest.direction}
-      tabIndex={0}
-      className={className}
-      onKeyDown={onKeyDown}
-      onMouseDown={() => containerRef.current?.focus({ preventScroll: true })}
       style={{
         width: "100%",
-        outline: "none",
-        transform: `scale(${safeZoom})`,
-        transformOrigin: "center top",
-        transition: effectiveReduceMotion ? "none" : "transform 0.15s ease",
+        overflowX: safeZoom > 1 ? "auto" : "visible",
+        overflowY: "visible",
       }}
-    />
+    >
+      <div
+        ref={containerRef}
+        role="region"
+        aria-label={manifest.title}
+        dir={manifest.direction}
+        tabIndex={0}
+        className={className}
+        onKeyDown={onKeyDown}
+        onMouseDown={() => containerRef.current?.focus({ preventScroll: true })}
+        style={{
+          width: "100%",
+          outline: "none",
+          transform: `scale(${safeZoom})`,
+          transformOrigin: safeZoom > 1 ? "top left" : "center top",
+          transition: effectiveReduceMotion ? "none" : "transform 0.15s ease",
+        }}
+      />
+    </div>
   );
 });

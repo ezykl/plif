@@ -73,15 +73,35 @@ export function ReaderToolbar({
   return (
     <div
       style={{
-        width: "min(980px, 96vw)",
+        width: "100%",
+        maxWidth: 980,
         display: "grid",
         justifyItems: "center",
         gap: 10,
       }}
     >
+      <style>{`
+        @media (max-width: 639px) {
+          .plif-reader-toolbar {
+            width: 100% !important;
+            padding: 8px 10px !important;
+            gap: 8px !important;
+          }
+          .plif-toolbar-page-group {
+            flex: 1 1 100% !important;
+            justify-content: space-between !important;
+            padding-bottom: 4px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+          }
+          .plif-toolbar-divider {
+            display: none !important;
+          }
+        }
+      `}</style>
       <div
         role="toolbar"
         aria-label="Reader controls"
+        className="plif-reader-toolbar"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -90,6 +110,7 @@ export function ReaderToolbar({
           justifyContent: "center",
           width: "fit-content",
           maxWidth: "100%",
+          boxSizing: "border-box",
           padding: "6px 12px",
           borderRadius: 14,
           background: "rgba(20, 20, 19, 0.92)",
@@ -100,6 +121,7 @@ export function ReaderToolbar({
         }}
       >
         <label
+          className="plif-toolbar-page-group"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -124,7 +146,13 @@ export function ReaderToolbar({
                 onGoToPage(pageNumber - 1);
               }
             }}
-            style={{ width: 96, accentColor, cursor: "pointer" }}
+            style={{
+              flex: "1 1 96px",
+              minWidth: 72,
+              maxWidth: 180,
+              accentColor,
+              cursor: "pointer",
+            }}
           />
           <span
             style={{
@@ -140,7 +168,7 @@ export function ReaderToolbar({
           </span>
         </label>
 
-        <span aria-hidden="true" style={dividerStyle} />
+        <span aria-hidden="true" className="plif-toolbar-divider" style={dividerStyle} />
 
         <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
           <button
@@ -197,7 +225,7 @@ export function ReaderToolbar({
           )}
         </div>
 
-        <span aria-hidden="true" style={dividerStyle} />
+        <span aria-hidden="true" className="plif-toolbar-divider" style={dividerStyle} />
 
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           {manifest.toc.length > 0 && (

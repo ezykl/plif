@@ -92,8 +92,65 @@ export function LandingPage({
           'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
       }}
     >
+      <style>{`
+        @media (max-width: 767px) {
+          .landing-header {
+            position: static !important;
+            padding: 10px 14px !important;
+          }
+          .landing-header-inner {
+            gap: 10px !important;
+          }
+          .landing-preset-strip {
+            order: 3;
+            width: 100%;
+            box-sizing: border-box;
+            flex-wrap: nowrap !important;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            justify-content: flex-start !important;
+          }
+          .landing-preset-strip > button {
+            flex-shrink: 0;
+          }
+          .landing-masthead {
+            border-radius: 12px !important;
+            padding: 10px 14px !important;
+          }
+          .landing-stage-row {
+            position: relative !important;
+            gap: 0 !important;
+            width: 100% !important;
+          }
+          .landing-turn-slot-prev {
+            position: absolute !important;
+            left: 6px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 10 !important;
+            width: 38px !important;
+            flex: none !important;
+          }
+          .landing-turn-slot-next {
+            position: absolute !important;
+            right: 6px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 10 !important;
+            width: 38px !important;
+            flex: none !important;
+          }
+          .landing-turn-slot-prev button,
+          .landing-turn-slot-next button {
+            width: 38px !important;
+            height: 38px !important;
+          }
+        }
+      `}</style>
+
       {/* Top Landing Navigation Bar */}
       <header
+        className="landing-header"
         style={{
           position: "sticky",
           top: 0,
@@ -106,6 +163,7 @@ export function LandingPage({
         }}
       >
         <div
+          className="landing-header-inner"
           style={{
             maxWidth: 1240,
             margin: "0 auto",
@@ -153,6 +211,7 @@ export function LandingPage({
           {/* Quick Format Switcher for the Landing Live Sample */}
           <div
             aria-label="Format preset samples"
+            className="landing-preset-strip"
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -395,8 +454,10 @@ export function LandingPage({
 
           {/* Active Sample Masthead & Theme Switcher */}
           <div
+            className="landing-masthead"
             style={{
               width: "min(960px, 94vw)",
+              boxSizing: "border-box",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -496,6 +557,7 @@ export function LandingPage({
             }}
           >
             <div
+              className="landing-stage-row"
               style={{
                 width: "min(1180px, 98vw)",
                 display: "flex",
@@ -505,6 +567,7 @@ export function LandingPage({
               }}
             >
               <div
+                className="landing-turn-slot-prev"
                 style={{
                   width: 48,
                   flex: "0 0 48px",
@@ -565,6 +628,7 @@ export function LandingPage({
               </div>
 
               <div
+                className="landing-turn-slot-next"
                 style={{
                   width: 48,
                   flex: "0 0 48px",
